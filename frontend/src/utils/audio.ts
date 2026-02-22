@@ -98,6 +98,16 @@ export function stopAllAudio() {
   stopFlatline();
 }
 
+/** Play a brief confirmation click so user knows audio is live */
+export function playEnabledConfirm() {
+  getCtx(); // create context during user gesture
+  if (ctx?.state === 'suspended') ctx.resume();
+  click(0.5, 0.2);
+  setTimeout(() => click(0.6, 0.4), 80);
+  setTimeout(() => click(0.4, 0.3), 160);
+}
+
 export function resumeAudioContext() {
+  getCtx(); // ensure context exists on user interaction
   if (ctx?.state === 'suspended') ctx.resume();
 }

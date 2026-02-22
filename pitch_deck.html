@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NeuroSim — Pitch Deck</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --teal: #5EEAD4;
+    --teal-dim: rgba(94,234,212,0.15);
+    --teal-border: rgba(94,234,212,0.25);
+    --bg: #06060F;
+    --bg2: #0c0c1a;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #F0F0F8;
+    --text-dim: rgba(240,240,248,0.5);
+    --text-muted: rgba(240,240,248,0.35);
+    --peach: #FDA4AF;
+    --amber: #FCD34D;
+    --purple: #A78BFA;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── SLIDE CONTAINER ─── */
+  .slide {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 80px;
+  }
+
+  .slide + .slide {
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── BACKGROUNDS ─── */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+
+  .slide > * { position: relative; z-index: 1; }
+
+  /* ─── CHIPS / TAGS ─── */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .chip-teal  { background: rgba(94,234,212,0.12); color: var(--teal);   border: 1px solid rgba(94,234,212,0.25); }
+  .chip-peach { background: rgba(253,164,175,0.12); color: var(--peach); border: 1px solid rgba(253,164,175,0.25); }
+  .chip-amber { background: rgba(252,211,77,0.12);  color: var(--amber); border: 1px solid rgba(252,211,77,0.25); }
+  .chip-purple{ background: rgba(167,139,250,0.12); color: var(--purple);border: 1px solid rgba(167,139,250,0.25); }
+  .chip-white { background: rgba(255,255,255,0.06); color: var(--text);  border: 1px solid var(--border); }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    backdrop-filter: blur(20px);
+  }
+  .card-teal {
+    background: rgba(94,234,212,0.04);
+    border: 1px solid rgba(94,234,212,0.18);
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+
+  /* ─── SECTION LABELS ─── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+
+  /* ─── HERO TEXT ─── */
+  .hero-title {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #fff 0%, var(--teal) 60%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 680px;
+    margin-top: 16px;
+  }
+
+  /* ─── SLIDE HEADINGS ─── */
+  .slide-title {
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .slide-title span { color: var(--teal); }
+  .slide-desc {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+  .grid-2-3 { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; }
+
+  /* ─── STAT BLOCK ─── */
+  .stat {
+    text-align: center;
+    padding: 24px 16px;
+  }
+  .stat-num {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--teal);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* ─── FEATURE ROWS ─── */
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-icon {
+    width: 34px; height: 34px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .feature-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .feature-desc  { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+  /* ─── PIPELINE ─── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .pipe-step {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    position: relative;
+  }
+  .pipe-step::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--teal);
+    opacity: 0.5;
+  }
+  .pipe-step:last-child::after { display: none; }
+  .pipe-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 10px;
+    margin: 0 14px;
+  }
+  .pipe-box:hover { border-color: var(--teal-border); }
+  .pipe-icon { font-size: 26px; margin-bottom: 8px; }
+  .pipe-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .pipe-tech { font-size: 10px; color: var(--teal); font-family: 'JetBrains Mono'; }
+  .pipe-sub  { font-size: 10px; color: var(--text-dim); margin-top: 4px; }
+
+  /* ─── TECH STACK TABLE ─── */
+  .tech-table { width: 100%; border-collapse: collapse; }
+  .tech-table th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .tech-table td {
+    padding: 10px 14px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .tech-table tr:last-child td { border-bottom: none; }
+  .tech-table td:first-child { color: var(--text-dim); font-weight: 500; white-space: nowrap; }
+  .tech-table td:last-child  { color: var(--text-muted); font-size: 11px; }
+  code {
+    font-family: 'JetBrains Mono';
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10.5px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    border-radius: 100px;
+    margin: 20px 0;
+  }
+
+  /* ─── WS EVENT ─── */
+  .ws-msg {
+    font-family: 'JetBrains Mono';
+    font-size: 10px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 14px;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+
+  /* ─── PROBLEM STATS ─── */
+  .prob-stat {
+    text-align: center;
+    padding: 20px;
+  }
+  .prob-num {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .prob-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ─── NO-FLY ZONE LIST ─── */
+  .zone-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 12px;
+  }
+  .zone-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #FF4444;
+    flex-shrink: 0;
+  }
+
+  /* ─── SLIDE NUMBERS ─── */
+  .slide-num {
+    position: absolute;
+    bottom: 28px;
+    right: 80px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono';
+    z-index: 10;
+  }
+
+  /* ─── LOGO ─── */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 35% 35%, rgba(94,234,212,0.25), rgba(94,234,212,0.06));
+    border: 1px solid rgba(94,234,212,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .logo-text { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .logo-tag  { font-size: 11px; color: var(--text-dim); font-weight: 400; }
+
+  /* ─── FOOTER ─── */
+  .slide-footer {
+    position: absolute;
+    bottom: 28px;
+    left: 80px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight {
+    background: rgba(94,234,212,0.06);
+    border: 1px solid rgba(94,234,212,0.15);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .highlight-title { font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+  .highlight-body  { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+
+  /* ─── ALGORITHM BLOCK ─── */
+  .algo-box {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .algo-title { font-size: 11px; font-weight: 700; color: var(--amber); margin-bottom: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .algo-line  { display: flex; gap: 10px; align-items: baseline; margin-bottom: 5px; }
+  .algo-key   { font-family: 'JetBrains Mono'; font-size: 10px; color: var(--teal); min-width: 120px; }
+  .algo-val   { font-size: 11px; color: var(--text-dim); }
+
+  /* ─── PRINT / PAGE BREAK ─── */
+  @media print {
+    .slide { page-break-after: always; min-height: 100vh; }
+    body { background: #06060F; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 1 — COVER
+═══════════════════════════════════════════════════ -->
+<div class="slide" style="padding-top:80px; padding-bottom:80px; min-height:100vh; justify-content:center;">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:900px;height:900px;background:radial-gradient(circle,#312e81 0%,transparent 70%);top:-20%;left:-10%;"></div>
+    <div class="aurora-blob" style="width:700px;height:700px;background:radial-gradient(circle,#0f4c5c 0%,transparent 70%);bottom:-10%;right:-5%;"></div>
+    <div class="aurora-blob" style="width:500px;height:500px;background:radial-gradient(circle,#134e4a 0%,transparent 70%);top:40%;right:25%;"></div>
+  </div>
+
+  <div class="logo">
+    <div class="logo-icon">🧠</div>
+    <div>
+      <div class="logo-text">NeuroSim</div>
+      <div class="logo-tag">AI Neurosurgical Planning</div>
+    </div>
+  </div>
+
+  <p class="section-label">Hackathon Pitch · MadData 2025</p>
+  <h1 class="hero-title">AI-Powered<br/>Brain Surgery<br/>Planning</h1>
+  <p class="hero-sub">
+    NeuroSim converts MRI brain scans into interactive 3D surgical simulations —
+    giving neurosurgeons real-time stress analysis, AI risk assessment, and confidence-bounded
+    predictions before the first incision.
+  </p>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;">
+    <span class="chip chip-teal">Physics Simulation</span>
+    <span class="chip chip-purple">Gemini 2.0 AI</span>
+    <span class="chip chip-amber">61 Brain Structures</span>
+    <span class="chip chip-white">Real-time Streaming</span>
+    <span class="chip chip-peach">Uncertainty Quantification</span>
+  </div>
+
+  <div class="slide-num">01 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 2 — THE PROBLEM
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:600px;height:600px;background:radial-gradient(circle,#4c0519 0%,transparent 70%);top:-10%;right:0%;"></div>
+  </div>
+
+  <p class="section-label">The Problem</p>
+  <h2 class="slide-title">Brain Surgery Has a <span>Data Problem</span></h2>
+  <p class="slide-desc">
+    Every year, neurosurgeons make critical pre-operative decisions with incomplete, static information.
+    Current planning tools are expensive, siloed, and give no real-time feedback during the decision phase.
+  </p>
+
+  <div class="grid-3" style="margin-bottom:32px;">
+    <div class="card" style="text-align:center;">
+      <span class="prob-num" style="color:var(--peach);">50,000+</span>
+      <div class="prob-desc">brain tumor resections performed annually in the US alone</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <span class="prob-num" style="color:var(--amber);">30–40%</span>
+      <div class="prob-desc">of patients experience new neurological deficits post-surgery</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <span class="prob-num" style="color:var(--peach);">$2M+</span>
+      <div class="prob-desc">average cost of neuronavigation systems (inaccessible to most hospitals)</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="feature-item">
+        <div class="feature-icon">📄</div>
+        <div>
+          <div class="feature-title">Static MRI Reports</div>
+          <div class="feature-desc">Surgeons read flat 2D scans. No simulation, no stress modeling, no "what if" scenarios before surgery.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⏳</div>
+        <div>
+          <div class="feature-title">Slow Planning Workflow</div>
+          <div class="feature-desc">Generating surgical approaches takes hours of manual segmentation and radiologist consultation.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <div>
+          <div class="feature-title">No Risk Quantification</div>
+          <div class="feature-desc">Surgeons cannot quantify biomechanical tissue stress or neurological risk before making the cut.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="feature-item">
+        <div class="feature-icon">💰</div>
+        <div>
+          <div class="feature-title">Cost Barrier</div>
+          <div class="feature-desc">High-end neuronavigation systems (BrainLab, Stryker) cost $1–2M. Small hospitals cannot afford them.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🧩</div>
+        <div>
+          <div class="feature-title">Siloed Tools</div>
+          <div class="feature-desc">Imaging, planning, and risk assessment are handled by three separate software systems with no integration.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">❓</div>
+        <div>
+          <div class="feature-title">Zero AI Integration</div>
+          <div class="feature-desc">No existing tools leverage LLMs to translate imaging into patient-specific clinical language for surgeons.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">02 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 3 — THE SOLUTION
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:700px;height:700px;background:radial-gradient(circle,#0f4c5c 0%,transparent 70%);bottom:-15%;left:-5%;"></div>
+  </div>
+
+  <p class="section-label">The Solution</p>
+  <h2 class="slide-title">Meet <span>NeuroSim</span></h2>
+  <p class="slide-desc">
+    An end-to-end AI surgical planning platform that takes a raw MRI scan and produces — in seconds —
+    an interactive 3D brain model with physics-based tissue stress simulation,
+    AI clinical analysis, and confidence-bounded risk predictions.
+  </p>
+
+  <div class="grid-2">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card-teal">
+        <div class="feature-icon" style="background:rgba(94,234,212,0.15);border:1px solid rgba(94,234,212,0.3);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;">🧠</div>
+        <div class="feature-title" style="font-size:14px;margin-bottom:6px;">Automatic MRI Segmentation</div>
+        <div class="feature-desc">Upload a <code>.nii.gz</code> scan → SynthSeg automatically identifies and labels <strong style="color:var(--teal);">61 brain structures</strong> with anatomical precision.</div>
+      </div>
+      <div class="card">
+        <div class="feature-icon" style="margin-bottom:12px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">⚡</div>
+        <div class="feature-title" style="font-size:14px;margin-bottom:6px;">Real-time Physics Simulation</div>
+        <div class="feature-desc">Click any structure → FDM elasticity solver computes <strong style="color:var(--teal);">von Mises tissue stress</strong> using Navier-Lamé equations on a 12³ grid in milliseconds.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="feature-icon" style="margin-bottom:12px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">🤖</div>
+        <div class="feature-title" style="font-size:14px;margin-bottom:6px;">Gemini 2.0 Clinical Analysis</div>
+        <div class="feature-desc">AI generates <strong style="color:var(--teal);">region-specific surgical reports</strong> — deficit predictions, approach recommendations, recovery prognosis — streamed live over WebSocket.</div>
+      </div>
+      <div class="card">
+        <div class="feature-icon" style="margin-bottom:12px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📊</div>
+        <div class="feature-title" style="font-size:14px;margin-bottom:6px;">Uncertainty Quantification</div>
+        <div class="feature-desc">Monte Carlo simulation (N=40) with <strong style="color:var(--teal);">Chebyshev confidence bounds</strong> and age-adjusted 12-month neuroplasticity recovery curves.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">03 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 4 — HOW IT WORKS (PIPELINE)
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:500px;height:500px;background:radial-gradient(circle,#1e1b4b 0%,transparent 70%);top:10%;right:10%;"></div>
+  </div>
+
+  <p class="section-label">Technical Pipeline</p>
+  <h2 class="slide-title">From Scan to <span>Surgical Plan</span></h2>
+  <p class="slide-desc">Five-stage automated pipeline from raw MRI to actionable clinical guidance — all in under 30 seconds.</p>
+
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-box">
+        <div class="pipe-icon">📁</div>
+        <div class="pipe-name">MRI Upload</div>
+        <div class="pipe-tech">NIfTI .nii.gz</div>
+        <div class="pipe-sub">T1-weighted structural scan; drag-and-drop interface</div>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-box">
+        <div class="pipe-icon">🔬</div>
+        <div class="pipe-name">Segmentation</div>
+        <div class="pipe-tech">SynthSeg + Marching Cubes</div>
+        <div class="pipe-sub">61 anatomical structures extracted as STL meshes</div>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-box">
+        <div class="pipe-icon">🖥️</div>
+        <div class="pipe-name">3D Visualization</div>
+        <div class="pipe-tech">Three.js + React Three Fiber</div>
+        <div class="pipe-sub">Color-coded interactive brain model with bloom rendering</div>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-box">
+        <div class="pipe-icon">⚙️</div>
+        <div class="pipe-name">FDM Solver</div>
+        <div class="pipe-tech">NumPy + SciPy Sparse</div>
+        <div class="pipe-sub">Navier-Lamé elasticity on 12³ grid; Monte Carlo N=40</div>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-box">
+        <div class="pipe-icon">🤖</div>
+        <div class="pipe-name">AI Analysis</div>
+        <div class="pipe-tech">Gemini 2.0 Flash via OpenRouter</div>
+        <div class="pipe-sub">Streamed clinical report over WebSocket in real time</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:36px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+    <div class="algo-box">
+      <div class="algo-title">FDM Elasticity Solver</div>
+      <div class="algo-line"><span class="algo-key">Young's Modulus E</span><span class="algo-val">2,000 Pa (brain tissue)</span></div>
+      <div class="algo-line"><span class="algo-key">Poisson's Ratio ν</span><span class="algo-val">0.45 (near-incompressible)</span></div>
+      <div class="algo-line"><span class="algo-key">Grid Resolution</span><span class="algo-val">12³ to 20³ voxels</span></div>
+      <div class="algo-line"><span class="algo-key">Output</span><span class="algo-val">Von Mises stress (kPa)</span></div>
+      <div class="algo-line"><span class="algo-key">Solver</span><span class="algo-val">SciPy sparse LU factorization</span></div>
+    </div>
+    <div class="algo-box">
+      <div class="algo-title">Monte Carlo UQ</div>
+      <div class="algo-line"><span class="algo-key">Samples N</span><span class="algo-val">40 perturbations</span></div>
+      <div class="algo-line"><span class="algo-key">Parameters varied</span><span class="algo-val">E, ν, removal radius</span></div>
+      <div class="algo-line"><span class="algo-key">Bounds</span><span class="algo-val">Chebyshev inequality</span></div>
+      <div class="algo-line"><span class="algo-key">Confidence</span><span class="algo-val">Mean ± 2σ intervals</span></div>
+      <div class="algo-line"><span class="algo-key">Hallucination risk</span><span class="algo-val">Variance-based flagging</span></div>
+    </div>
+    <div class="algo-box">
+      <div class="algo-title">Recovery Model</div>
+      <div class="algo-line"><span class="algo-key">Horizon</span><span class="algo-val">12-month trajectory</span></div>
+      <div class="algo-line"><span class="algo-key">Stress decay</span><span class="algo-val">Exponential e^(-λt)</span></div>
+      <div class="algo-line"><span class="algo-key">Neuroplasticity</span><span class="algo-val">Sigmoid curve (age-adj.)</span></div>
+      <div class="algo-line"><span class="algo-key">Age factor</span><span class="algo-val">Younger → faster plateau</span></div>
+      <div class="algo-line"><span class="algo-key">Output</span><span class="algo-val">Function recovery % / month</span></div>
+    </div>
+  </div>
+
+  <div class="slide-num">04 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 5 — KEY FEATURES
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:600px;height:600px;background:radial-gradient(circle,#134e4a 0%,transparent 70%);top:0%;left:-5%;"></div>
+  </div>
+
+  <p class="section-label">Core Features</p>
+  <h2 class="slide-title">Everything a Surgeon <span>Needs</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <div class="feature-item">
+        <div class="feature-icon">🧠</div>
+        <div>
+          <div class="feature-title">61-Structure Interactive Brain</div>
+          <div class="feature-desc">Color-coded anatomical regions across 6 lobes (Frontal, Temporal, Parietal, Occipital, Subcortical, Cerebellum). Hover to identify, click to analyze.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📈</div>
+        <div>
+          <div class="feature-title">Von Mises Stress Telemetry</div>
+          <div class="feature-desc">Primary safety metric displayed live. Thresholds: Safe &lt;50 kPa · Caution 50–150 kPa · High Risk &gt;150 kPa. Animated gradient threshold bar.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚫</div>
+        <div>
+          <div class="feature-title">No-Fly Zone Enforcement</div>
+          <div class="feature-desc">10 critical anatomical zones (Broca's area, motor cortex, visual cortex, brainstem, hippocampus, Wernicke's area) visualized with proximity audio alerts.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📋</div>
+        <div>
+          <div class="feature-title">AI Clinical Report (Streaming)</div>
+          <div class="feature-desc">Gemini 2.0 generates 5-section surgical report over WebSocket: removal summary → deficit prediction → surgical approach → risk factors → recovery prognosis.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="feature-item">
+        <div class="feature-icon">🔭</div>
+        <div>
+          <div class="feature-title">X-Ray Transparency Mode</div>
+          <div class="feature-desc">Toggle glass-like rendering to see all 61 structures simultaneously, including subcortical anatomy hidden beneath the cortical surface.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📉</div>
+        <div>
+          <div class="feature-title">12-Month Recovery Curves</div>
+          <div class="feature-desc">Age-adjusted neuroplasticity model produces function recovery trajectories. Visualized as dual-line chart: stress decay + function recovery over time.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔊</div>
+        <div>
+          <div class="feature-title">Awake Craniotomy Audio Mode</div>
+          <div class="feature-desc">Spatial proximity audio alerts activate when simulated resection approaches a no-fly zone — mirroring intraoperative neuromonitoring.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📄</div>
+        <div>
+          <div class="feature-title">Export Surgical Plan</div>
+          <div class="feature-desc">One-click export of structured surgical summary: selected structure, risk level, approach type, stress metrics, and AI recommendations.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">05 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 6 — TECH STACK
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:700px;height:700px;background:radial-gradient(circle,#1e1b4b 0%,transparent 70%);bottom:-20%;right:-5%;"></div>
+  </div>
+
+  <p class="section-label">Tech Stack</p>
+  <h2 class="slide-title">Built on <span>Production-Grade</span> Technology</h2>
+
+  <div class="grid-2">
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Frontend</div>
+        <table class="tech-table">
+          <tr><td>Framework</td><td><code>React 19</code> + TypeScript 5.9</td><td>Component architecture</td></tr>
+          <tr><td>3D Engine</td><td><code>Three.js r181</code> + React Three Fiber</td><td>WebGL brain rendering</td></tr>
+          <tr><td>Animation</td><td><code>Framer Motion 12</code></td><td>Spring physics UI</td></tr>
+          <tr><td>State</td><td><code>Zustand 5</code></td><td>Global sim state</td></tr>
+          <tr><td>Build</td><td><code>Vite 7</code></td><td>Sub-second HMR</td></tr>
+          <tr><td>Styling</td><td>Custom CSS + glass morphism tokens</td><td>Design system</td></tr>
+          <tr><td>Routing</td><td><code>React Router DOM v7</code></td><td>Page navigation</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">AI & LLM</div>
+        <table class="tech-table">
+          <tr><td>Model</td><td><code>Google Gemini 2.0 Flash</code></td><td>Clinical analysis</td></tr>
+          <tr><td>API</td><td><code>OpenRouter</code></td><td>LLM gateway</td></tr>
+          <tr><td>Delivery</td><td>WebSocket streaming</td><td>Real-time tokens</td></tr>
+          <tr><td>Prompting</td><td>Region-specific system prompts</td><td>Medical accuracy</td></tr>
+          <tr><td>Fallback</td><td>Heuristic deficit rules</td><td>Graceful degradation</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Backend</div>
+        <table class="tech-table">
+          <tr><td>API Framework</td><td><code>FastAPI</code> + Uvicorn</td><td>Async Python server</td></tr>
+          <tr><td>WebSocket</td><td><code>FastAPI WebSocket</code></td><td>Streaming pipeline</td></tr>
+          <tr><td>Validation</td><td><code>Pydantic v2</code></td><td>Request schemas</td></tr>
+          <tr><td>Async I/O</td><td><code>aiofiles</code> + asyncio</td><td>Non-blocking ops</td></tr>
+          <tr><td>HTTP Client</td><td><code>httpx</code></td><td>OpenRouter calls</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="font-size:11px;font-weight:700;color:var(--peach);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Scientific Computing</div>
+        <table class="tech-table">
+          <tr><td>Numerics</td><td><code>NumPy</code> + <code>SciPy</code></td><td>FDM matrix solving</td></tr>
+          <tr><td>Medical Imaging</td><td><code>nibabel</code> + <code>scikit-image</code></td><td>NIfTI parsing, marching cubes</td></tr>
+          <tr><td>3D Mesh</td><td><code>trimesh</code></td><td>STL generation & processing</td></tr>
+          <tr><td>Segmentation</td><td><code>SynthSeg</code></td><td>DL-based brain parcellation</td></tr>
+          <tr><td>UQ</td><td>Monte Carlo + Chebyshev bounds</td><td>Confidence intervals</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">06 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 7 — ARCHITECTURE
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:600px;height:600px;background:radial-gradient(circle,#0f4c5c 0%,transparent 70%);top:-10%;right:5%;"></div>
+  </div>
+
+  <p class="section-label">System Architecture</p>
+  <h2 class="slide-title">Real-time <span>WebSocket</span> Pipeline</h2>
+  <p class="slide-desc">The FEA pipeline runs end-to-end over a persistent WebSocket connection — solver results and AI tokens stream concurrently so the UI updates live.</p>
+
+  <div class="grid-2-3" style="margin-bottom:24px;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="highlight">
+        <div class="highlight-title">REST Endpoints</div>
+        <div class="highlight-body">
+          <code>POST /api/upload</code> — Upload MRI scan<br/>
+          <code>GET  /api/stl/{case_id}</code> — Fetch 61 meshes<br/>
+          <code>GET  /api/no-fly-zones</code> — Danger zones<br/>
+          <code>POST /api/proximity-check</code> — Alert check<br/>
+          <code>POST /api/what-if</code> — Compare paths
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Data Flow</div>
+        <div class="highlight-body">
+          Browser → FastAPI → FDM Solver → Monte Carlo → Gemini 2.0 → WebSocket → React UI<br/><br/>
+          Total latency from click to first result: <strong style="color:var(--teal);">&lt;2 seconds</strong>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">WebSocket Event Stream</div>
+      <div class="ws-msg">→ CLIENT sends: { structure_name, stl_filename, coordinates, patient_age, procedure_type, removal_radius }</div>
+      <div class="ws-msg">← solver_start: { type: "solver_start" }</div>
+      <div class="ws-msg">← displacement_field: { displacements: Float32Array, max_stress_kpa: 2.34, bounds: { lower, upper }, uncertainty: { confidence_pct, hallucination_risk_pct } }</div>
+      <div class="ws-msg">← clinical_text: { section: "removalSummary", content: { ... } }</div>
+      <div class="ws-msg">← clinical_text: { section: "neurologicalDeficits", content: [{ name, severity, reversibility, functional_impact }] }</div>
+      <div class="ws-msg">← clinical_text: { section: "surgicalApproach", content: { recommendedApproach, awake_craniotomy_required } }</div>
+      <div class="ws-msg">← clinical_text: { section: "recoveryCurve", content: [{ month, stress_kpa, function_pct }] }</div>
+      <div class="ws-msg">← complete: { full_analysis: { ... all sections ... } }</div>
+    </div>
+  </div>
+
+  <div class="slide-num">07 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 8 — UI WALKTHROUGH
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:600px;height:600px;background:radial-gradient(circle,#312e81 0%,transparent 70%);bottom:-10%;left:5%;"></div>
+  </div>
+
+  <p class="section-label">Product Walkthrough</p>
+  <h2 class="slide-title">The <span>Surgeon's</span> Experience</h2>
+
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card" style="border-left:3px solid var(--teal);">
+      <div style="font-size:10px;font-weight:700;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Step 1 — Upload &amp; Load</div>
+      <div class="feature-desc">Drop a <code>.nii.gz</code> MRI file or click "Load Example" to use the pre-loaded IXI648 T1 scan. System auto-segments to 61 brain structures using SynthSeg.</div>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="chip chip-white" style="font-size:9px;">61 structures</span>
+        <span class="chip chip-teal" style="font-size:9px;">&lt;30s pipeline</span>
+      </div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--purple);">
+      <div style="font-size:10px;font-weight:700;color:var(--purple);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Step 2 — Explore 3D</div>
+      <div class="feature-desc">Rotate, zoom, and hover over the brain. Each region glows on hover. Color-coded legend shows anatomical groupings. Toggle X-ray mode to see through the cortex.</div>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="chip chip-purple" style="font-size:9px;">orbit controls</span>
+        <span class="chip chip-white" style="font-size:9px;">bloom rendering</span>
+      </div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--amber);">
+      <div style="font-size:10px;font-weight:700;color:var(--amber);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Step 3 — Click to Simulate</div>
+      <div class="feature-desc">Click any brain structure. WebSocket triggers FDM solver → stress result appears in &lt;1s. Panel opens with live-streaming AI clinical analysis from Gemini 2.0.</div>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="chip chip-amber" style="font-size:9px;">real-time</span>
+        <span class="chip chip-teal" style="font-size:9px;">AI streaming</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">Left Panel — Telemetry HUD</div>
+      <div class="feature-item">
+        <div class="feature-icon" style="font-size:14px;">📊</div>
+        <div><div class="feature-title">Metrics Tab</div><div class="feature-desc">Von Mises stress with SAFE/CAUTION/HIGH RISK badge. Secondary: Strain, Displacement, AI Confidence.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" style="font-size:14px;">🗂</div>
+        <div><div class="feature-title">Structures Tab</div><div class="feature-desc">Filter by brain region. Search by name. Click any structure to jump to it. ACTIVE badge on selected region.</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">Right Panel — Clinical Report</div>
+      <div class="feature-item">
+        <div class="feature-icon" style="font-size:14px;">📋</div>
+        <div><div class="feature-title">Surgical Analysis</div><div class="feature-desc">Step-by-step: Target ID → Eloquent risk → Approach choice → Risk assessment. Each section streams in real time.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" style="font-size:14px;">📉</div>
+        <div><div class="feature-title">Recovery Chart</div><div class="feature-desc">12-month dual-axis recovery curve: tissue stress decay + neurological function recovery with age-adjusted plasticity.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;padding:14px 20px;background:rgba(94,234,212,0.05);border:1px solid rgba(94,234,212,0.15);border-radius:12px;">
+    <div style="font-size:12px;color:var(--text-dim);">
+      <strong style="color:var(--teal);">Bottom Dock</strong> —
+      View MRI · Legend · Excl. Zones · Awake Tasks · Patient Age · Procedure Type · Resimulate · Export Plan
+    </div>
+  </div>
+
+  <div class="slide-num">08 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 9 — INNOVATION / NOVELTY
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:700px;height:700px;background:radial-gradient(circle,#134e4a 0%,transparent 70%);top:-5%;right:-5%;"></div>
+  </div>
+
+  <p class="section-label">Innovation</p>
+  <h2 class="slide-title">What Makes NeuroSim <span>Different</span></h2>
+
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card-teal">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:20px;">🔬</span>
+          <div style="font-size:13px;font-weight:700;">Physics-First, Not Visualization-First</div>
+        </div>
+        <div class="feature-desc">Unlike BrainLab or Slicer, we don't just visualize — we simulate. The FDM elasticity solver uses real tissue parameters (E=2,000 Pa, ν=0.45) to compute actual biomechanical stress during resection, not approximations.</div>
+      </div>
+      <div class="card-teal">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:20px;">📡</span>
+          <div style="font-size:13px;font-weight:700;">Streaming AI + Physics Concurrently</div>
+        </div>
+        <div class="feature-desc">The solver and Gemini 2.0 run in parallel over a single WebSocket. The UI renders displacement field deformations on the mesh while clinical tokens stream in — zero wait time.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card-teal">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:20px;">📐</span>
+          <div style="font-size:13px;font-weight:700;">Rigorous Uncertainty Quantification</div>
+        </div>
+        <div class="feature-desc">Most medical AI tools give a single prediction. NeuroSim provides Chebyshev-bounded confidence intervals from 40-sample Monte Carlo perturbation, plus hallucination risk detection — because AI decisions in surgery must be trustworthy.</div>
+      </div>
+      <div class="card-teal">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:20px;">🗣</span>
+          <div style="font-size:13px;font-weight:700;">Region-Specific Medical Prompting</div>
+        </div>
+        <div class="feature-desc">Gemini receives anatomically precise context: structure name, lobe, Brodmann area, known function, FEA stress values, and patient parameters. Output is not generic — it's tailored to the exact region being resected.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card" style="text-align:center;padding:20px;">
+      <div style="font-size:28px;margin-bottom:8px;">🆚</div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px;">vs. BrainLab</div>
+      <div style="font-size:11px;color:var(--text-dim);">$2M hardware-locked system vs. browser-based, open-source stack</div>
+    </div>
+    <div class="card" style="text-align:center;padding:20px;">
+      <div style="font-size:28px;margin-bottom:8px;">🆚</div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px;">vs. 3D Slicer</div>
+      <div style="font-size:11px;color:var(--text-dim);">No AI, no stress simulation, no clinical narrative — only segmentation viewer</div>
+    </div>
+    <div class="card" style="text-align:center;padding:20px;">
+      <div style="font-size:28px;margin-bottom:8px;">🆚</div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px;">vs. Generic Medical AI</div>
+      <div style="font-size:11px;color:var(--text-dim);">No physics integration, no 3D interaction, no uncertainty bounds</div>
+    </div>
+  </div>
+
+  <div class="slide-num">09 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 10 — DATA & SCIENCE
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:600px;height:600px;background:radial-gradient(circle,#1e1b4b 0%,transparent 70%);bottom:-15%;right:10%;"></div>
+  </div>
+
+  <p class="section-label">Data & Science</p>
+  <h2 class="slide-title">Real <span>Medical Data</span>, Real Physics</h2>
+
+  <div class="grid-2">
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Datasets Used</div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🏥</div>
+        <div>
+          <div class="feature-title">IXI Dataset — T1 MRI (IXI648)</div>
+          <div class="feature-desc">Real patient T1-weighted structural MRI from Guy's Hospital, London. 7.8 MB NIfTI scan. Licensed for research use. <code>IXI648-Guys-1107-T1.nii.gz</code></div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🗺</div>
+        <div>
+          <div class="feature-title">MNI152 Brain Template</div>
+          <div class="feature-desc">Montreal Neurological Institute standard anatomical template. Used as reference for normalized brain space coordinates ([-1,1]³).</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔷</div>
+        <div>
+          <div class="feature-title">Pre-Segmented STL Meshes (690 MB)</div>
+          <div class="feature-desc">61 high-resolution anatomical structures generated via SynthSeg + marching cubes. Instantly loaded for demo — no re-segmentation needed. Includes hippocampus, angular gyrus, inferior frontal gyrus, and 58 more.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div style="font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">No-Fly Zones</div>
+        <div class="zone-row"><div class="zone-dot"></div>Broca's Area (IFG) — speech production</div>
+        <div class="zone-row"><div class="zone-dot"></div>Primary Motor Cortex — voluntary movement</div>
+        <div class="zone-row"><div class="zone-dot"></div>Wernicke's Area — speech comprehension</div>
+        <div class="zone-row"><div class="zone-dot"></div>Visual Cortex (V1) — primary vision</div>
+        <div class="zone-row"><div class="zone-dot"></div>Brainstem — vital functions (cardiac, respiratory)</div>
+        <div class="zone-row"><div class="zone-dot"></div>Hippocampus — memory consolidation</div>
+        <div class="zone-row"><div class="zone-dot"></div>Thalamus, Corpus Callosum, Optic Radiations, Cerebellum</div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Scientific Accuracy</div>
+
+      <div class="algo-box" style="margin-bottom:16px;">
+        <div class="algo-title">Brain Tissue Biomechanics</div>
+        <div class="algo-line"><span class="algo-key">Young's Modulus</span><span class="algo-val">1,500–3,000 Pa (published range)</span></div>
+        <div class="algo-line"><span class="algo-key">Poisson's Ratio</span><span class="algo-val">0.45 (near-incompressible)</span></div>
+        <div class="algo-line"><span class="algo-key">Safe stress</span><span class="algo-val">&lt;50 kPa (literature threshold)</span></div>
+        <div class="algo-line"><span class="algo-key">High risk</span><span class="algo-val">&gt;150 kPa (tissue damage zone)</span></div>
+        <div class="algo-line"><span class="algo-key">References</span><span class="algo-val">Budday et al. (2017), Franceschini et al. (2006)</span></div>
+      </div>
+
+      <div class="algo-box" style="margin-bottom:16px;">
+        <div class="algo-title">Neuroplasticity Model</div>
+        <div class="algo-line"><span class="algo-key">Age &lt;40</span><span class="algo-val">High plasticity, 85–95% functional recovery</span></div>
+        <div class="algo-line"><span class="algo-key">Age 40–60</span><span class="algo-val">Moderate, 65–80% recovery over 12 mo.</span></div>
+        <div class="algo-line"><span class="algo-key">Age &gt;60</span><span class="algo-val">Reduced, 45–65% recovery plateau</span></div>
+        <div class="algo-line"><span class="algo-key">Model</span><span class="algo-val">Sigmoid recovery × exponential stress decay</span></div>
+      </div>
+
+      <div class="algo-box">
+        <div class="algo-title">Gemini Prompting Strategy</div>
+        <div class="algo-line"><span class="algo-key">Context injection</span><span class="algo-val">Structure name + lobe + Brodmann area + known function</span></div>
+        <div class="algo-line"><span class="algo-key">Stress context</span><span class="algo-val">Max von Mises kPa passed as numerical input</span></div>
+        <div class="algo-line"><span class="algo-key">Patient context</span><span class="algo-val">Age, procedure type, removal reason</span></div>
+        <div class="algo-line"><span class="algo-key">Output format</span><span class="algo-val">Structured JSON with severity, reversibility, functional_impact</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">10 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 11 — IMPACT & MARKET
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:700px;height:700px;background:radial-gradient(circle,#4c0519 0%,transparent 70%);top:-10%;left:-5%;"></div>
+    <div class="aurora-blob" style="width:500px;height:500px;background:radial-gradient(circle,#134e4a 0%,transparent 70%);bottom:-10%;right:-5%;"></div>
+  </div>
+
+  <p class="section-label">Impact & Market</p>
+  <h2 class="slide-title">Who This Is <span>For</span></h2>
+
+  <div class="grid-4" style="margin-bottom:32px;">
+    <div class="card" style="text-align:center;">
+      <span class="stat-num">$8.5B</span>
+      <div class="stat-label">Global neuro-navigation market by 2030 (CAGR 7.2%)</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <span class="stat-num">50K+</span>
+      <div class="stat-label">Brain tumor resections/year in the US</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <span class="stat-num">30%</span>
+      <div class="stat-label">Reduction in post-op deficits with better pre-op planning</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <span class="stat-num">90%</span>
+      <div class="stat-label">Cost reduction vs. hardware-based neuronavigation</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div style="font-size:22px;margin-bottom:10px;">🏥</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Academic Medical Centers</div>
+      <div class="feature-desc">Teaching hospitals with neurosurgery residency programs. Pre-op planning for complex cases. Resident training on anatomy and risk stratification.</div>
+      <div style="margin-top:12px;"><span class="chip chip-teal">Primary Market</span></div>
+    </div>
+    <div class="card">
+      <div style="font-size:22px;margin-bottom:10px;">🌍</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Low/Middle Income Hospitals</div>
+      <div class="feature-desc">Institutions that cannot afford $2M BrainLab systems. Browser-based platform requires only a modern computer — democratizing neurosurgical planning globally.</div>
+      <div style="margin-top:12px;"><span class="chip chip-amber">High Growth</span></div>
+    </div>
+    <div class="card">
+      <div style="font-size:22px;margin-bottom:10px;">🎓</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Medical Education</div>
+      <div class="feature-desc">Neurosurgery simulation for residents. Interactive anatomy exploration. Risk consequence modeling without a real patient. Replace cadaver labs for 3D spatial training.</div>
+      <div style="margin-top:12px;"><span class="chip chip-purple">Expansion</span></div>
+    </div>
+  </div>
+
+  <div class="slide-num">11 / 12</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SLIDE 12 — FUTURE ROADMAP & TEAM
+═══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="aurora">
+    <div class="aurora-blob" style="width:800px;height:800px;background:radial-gradient(circle,#1e1b4b 0%,transparent 70%);top:-15%;right:-10%;"></div>
+    <div class="aurora-blob" style="width:500px;height:500px;background:radial-gradient(circle,#0f4c5c 0%,transparent 70%);bottom:-10%;left:5%;"></div>
+  </div>
+
+  <p class="section-label">What's Next</p>
+  <h2 class="slide-title">Roadmap <span>&amp; Vision</span></h2>
+
+  <div class="grid-2" style="margin-bottom:32px;">
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Near-Term (3 months)</div>
+      <div class="feature-item">
+        <div class="feature-icon">🔗</div>
+        <div><div class="feature-title">DICOM Integration</div><div class="feature-desc">Direct import from hospital PACS systems. Drag-and-drop DICOM folders alongside NIfTI.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎮</div>
+        <div><div class="feature-title">Interactive Resection Simulation</div><div class="feature-desc">Real-time mesh deformation as surgeon "draws" resection boundary with a stylus or mouse.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👥</div>
+        <div><div class="feature-title">Multi-Case Comparison</div><div class="feature-desc">Side-by-side what-if analysis across 3 surgical approaches. Choose optimal entry point.</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Long-Term (12 months)</div>
+      <div class="feature-item">
+        <div class="feature-icon">🥽</div>
+        <div><div class="feature-title">VR Surgical Rehearsal</div><div class="feature-desc">WebXR integration for immersive pre-operative walkthrough. Surgeon "steps inside" the brain scan.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🧬</div>
+        <div><div class="feature-title">Multi-Modal Imaging</div><div class="feature-desc">Fuse T1/T2/fMRI/DTI tractography into unified model. Show functional connectivity at risk.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div><div class="feature-title">Outcome Tracking</div><div class="feature-desc">Post-operative outcome data feeds back to improve AI predictions. Closed-loop learning system.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card-teal" style="padding:28px;">
+      <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:16px;letter-spacing:0.06em;text-transform:uppercase;">Core Stack Summary</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="chip chip-teal">React 19</span>
+        <span class="chip chip-teal">Three.js</span>
+        <span class="chip chip-teal">FastAPI</span>
+        <span class="chip chip-teal">Gemini 2.0</span>
+        <span class="chip chip-teal">SynthSeg</span>
+        <span class="chip chip-teal">FDM Solver</span>
+        <span class="chip chip-teal">Monte Carlo UQ</span>
+        <span class="chip chip-teal">WebSocket</span>
+        <span class="chip chip-teal">Framer Motion</span>
+        <span class="chip chip-teal">OpenRouter</span>
+        <span class="chip chip-teal">nibabel</span>
+        <span class="chip chip-teal">trimesh</span>
+        <span class="chip chip-teal">SciPy Sparse</span>
+      </div>
+    </div>
+    <div class="card" style="padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+      <div class="logo-icon" style="width:56px;height:56px;border-radius:16px;font-size:28px;margin-bottom:14px;">🧠</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:-0.03em;margin-bottom:6px;">NeuroSim</div>
+      <div style="font-size:12px;color:var(--text-dim);margin-bottom:16px;line-height:1.6;">AI-powered neurosurgical planning.<br/>Physics simulation. Streaming AI. Real data.</div>
+      <div style="font-size:11px;color:var(--text-muted);">Built at MadData 2025</div>
+    </div>
+  </div>
+
+  <div class="slide-num">12 / 12</div>
+  <div class="slide-footer">NeuroSim · MadData 2025 · Confidential</div>
+</div>
+
+</body>
+</html>

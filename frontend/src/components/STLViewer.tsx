@@ -5,7 +5,7 @@ import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import { BlendFunction, KernelSize } from 'postprocessing';
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
-import type { STLFileInfo, DisplacementField, NoFlyZone } from '../types';
+import type { STLFileInfo, DisplacementField } from '../types';
 import '../shaders/FresnelMaterial';
 import { NoFlyZoneOverlay } from './NoFlyZones';
 
@@ -18,7 +18,7 @@ interface STLViewerProps {
   displacementField?: DisplacementField | null;
   brainBounds?: THREE.Box3 | null;
   xrayMode?: boolean;
-  noFlyZones?: NoFlyZone[];
+  noFlyZones?: boolean;
   locked?: boolean;
 }
 
@@ -72,7 +72,7 @@ function STLMesh({
     const loader = new STLLoader();
     loader.load(url, (g) => {
       g.computeVertexNormals();
-      const box = new THREE.Box3().setFromBufferAttribute(g.attributes.position);
+      const box = new THREE.Box3().setFromBufferAttribute(g.attributes.position as THREE.BufferAttribute);
       setGeometry(g);
       onBboxUpdate?.(box);
     }, undefined, err => console.error(`[STL] ${name}:`, err));
@@ -83,7 +83,6 @@ function STLMesh({
     origPos.current = new Float32Array((geometry.attributes.position as THREE.BufferAttribute).array);
   }, [geometry]);
 
-  // Precompute deformed vertex positions
   useEffect(() => {
     if (!isSelected || !displacementField || !geometry || !origPos.current || !brainBounds) {
       if (!isSelected && origPos.current && geometry) {
@@ -115,10 +114,10 @@ function STLMesh({
   useFrame(({ clock }, delta) => {
     if (!matRef.current) return;
 
-    // X-ray mode: everything more translucent and uniform
-    const baseOpacity = xrayMode ? 0.08 : 0.14;
-    const selOpacity  = xrayMode ? 0.7  : 0.92;
-    const hovOpacity  = xrayMode ? 0.3  : 0.45;
+    // Resting opacity is clearly visible; selected pops fully opaque
+    const baseOpacity = xrayMode ? 0.08 : 0.38;
+    const selOpacity  = xrayMode ? 0.7  : 0.94;
+    const hovOpacity  = xrayMode ? 0.3  : 0.72;
 
     if (isSelected) {
       matRef.current.uFresnelScale = 1.6 + Math.sin(clock.elapsedTime * 1.4) * 0.2;
@@ -134,7 +133,6 @@ function STLMesh({
       matRef.current.uSSSStrength = 0.3;
     }
 
-    // Deform animation
     if (isSelected && tgtPos.current && geometry && origPos.current) {
       const t = deformT.current;
       if (t < 1.0) {
@@ -157,16 +155,10 @@ function STLMesh({
 
   if (!geometry) return null;
 
-  // Soft pastel palette — unique per structure
   const hue = (index * 137.508) % 360;
-  // Low saturation, low lightness interior — looks like deep silicone
-  const baseHex = new THREE.Color().setHSL(hue / 360, 0.35, 0.07);
-  // Rim: soft pastel (higher lightness, moderate saturation)
-  const rimHex  = new THREE.Color().setHSL(hue / 360, 0.65, isHovered ? 0.72 : 0.58);
-  // SSS: slightly warmer/lighter version of the hue
+  const baseHex = new THREE.Color().setHSL(hue / 360, 0.35, 0.10);
+  const rimHex  = new THREE.Color().setHSL(hue / 360, 0.65, isHovered ? 0.72 : 0.60);
   const sssHex  = new THREE.Color().setHSL(((hue + 20) % 360) / 360, 0.5, 0.75);
-
-  // Selected: soft teal-coral gradient feel
   const selBase = new THREE.Color(0x0d2030);
   const selRim  = new THREE.Color(0x5eead4);
   const selSss  = new THREE.Color(0x7dd3fc);
@@ -186,7 +178,7 @@ function STLMesh({
         uSSSColor={isSelected ? selSss : sssHex}
         uFresnelPower={isSelected ? 2.4 : isHovered ? 2.8 : 3.8}
         uFresnelScale={isSelected ? 1.6 : 1.0}
-        uOpacity={isSelected ? 0.88 : 0.12}
+        uOpacity={isSelected ? 0.90 : 0.36}
         uSSSStrength={isSelected ? 0.7 : 0.3}
         transparent
         depthWrite={isSelected}
@@ -196,7 +188,7 @@ function STLMesh({
   );
 }
 
-// ── Camera fitter ─────────────────────────────────────────────────────────────
+// ── Camera fitter (runs once on initial load) ─────────────────────────────────
 function CameraFitter({ bounds }: { bounds: THREE.Box3 | null }) {
   const done = useRef(false);
   useFrame(({ camera }) => {
@@ -235,12 +227,11 @@ function IntroRotator({ active }: { active: boolean }) {
 export const STLViewer: React.FC<STLViewerProps> = ({
   stlFiles, caseId, selectedStructure, onStructureSelect,
   onHoverChange, displacementField, brainBounds, xrayMode,
-  noFlyZones = [], locked = false,
+  noFlyZones = true, locked: _locked = false,
 }) => {
   const [allBounds, setAllBounds] = useState<THREE.Box3 | null>(null);
   const [maxVisible, setMaxVisible] = useState(20);
   const [hoveredFile, setHoveredFile] = useState<string | null>(null);
-  const [introActive, setIntroActive] = useState(true);
 
   const visibleFiles = stlFiles.slice(0, maxVisible);
 
@@ -250,11 +241,6 @@ export const STLViewer: React.FC<STLViewerProps> = ({
       return () => clearTimeout(t);
     }
   }, [maxVisible, stlFiles.length]);
-
-  useEffect(() => {
-    const t = setTimeout(() => setIntroActive(false), 4000);
-    return () => clearTimeout(t);
-  }, []);
 
   const handleBboxUpdate = useCallback((bbox: THREE.Box3) => {
     setAllBounds(prev => {
@@ -287,15 +273,14 @@ export const STLViewer: React.FC<STLViewerProps> = ({
     <div style={{ width: '100%', height: '100%', position: 'relative' }}>
       <Canvas
         camera={{ position: [0, 0, 100], fov: 50 }}
-        onCreated={({ scene }) => { scene.background = new THREE.Color(0x080808); }}
-        gl={{ antialias: true, alpha: false }}
+        onCreated={({ scene, gl }) => { scene.background = new THREE.Color(0x080808); gl.localClippingEnabled = true; }}
+        gl={{ antialias: true, alpha: false, stencil: true }}
       >
         <fog attach="fog" args={['#080808', 120, 600]} />
-        <ambientLight intensity={xrayMode ? 0.04 : 0.08} />
-        <pointLight position={[0, 80, 60]} intensity={xrayMode ? 0.2 : 0.3} color="#001a2a" />
+        <ambientLight intensity={xrayMode ? 0.04 : 0.12} />
+        <pointLight position={[0, 80, 60]} intensity={xrayMode ? 0.2 : 0.4} color="#001a2a" />
 
         <CameraFitter bounds={allBounds} />
-        <IntroRotator active={introActive} />
 
         {visibleFiles.map((f, i) => (
           <STLMesh
@@ -315,22 +300,20 @@ export const STLViewer: React.FC<STLViewerProps> = ({
           />
         ))}
 
-        {/* No-fly zone spheres */}
         {allBounds && (
           <NoFlyZoneOverlay
-            zones={noFlyZones}
-            visible={noFlyZones.length > 0}
+            visible={!!noFlyZones}
             brainBounds={allBounds}
           />
         )}
 
+        {/* Free orbit — no interference from HUD */}
         <OrbitControls
           enablePan enableZoom enableRotate
           minDistance={10} maxDistance={500}
           target={orbitTarget as [number, number, number]}
         />
 
-        {/* Soft organic bloom — wide and subtle, not sharp */}
         <EffectComposer>
           <Bloom
             luminanceThreshold={0.5}
@@ -342,7 +325,6 @@ export const STLViewer: React.FC<STLViewerProps> = ({
         </EffectComposer>
       </Canvas>
 
-      {/* Structure count */}
       {maxVisible < stlFiles.length && (
         <div style={{
           position: 'absolute', top: 8, right: 8,

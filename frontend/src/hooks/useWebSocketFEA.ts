@@ -166,8 +166,8 @@ export function useWebSocketFEA(caseId: string | null) {
     setFeaParams((p) => ({ ...p, ...updates }));
   }, []);
 
-  const rerunFEA = useCallback(() => {
-    if (selectedStructure) runWSFEA(selectedStructure, undefined);
+  const rerunFEA = useCallback((overrides?: Partial<FEAParams>) => {
+    if (selectedStructure) runWSFEA(selectedStructure, undefined, overrides);
   }, [selectedStructure, runWSFEA]);
 
   // Cleanup on unmount

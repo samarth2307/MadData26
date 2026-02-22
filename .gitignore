@@ -33,5 +33,8 @@ Thumbs.db
 # Test files
 test_imports.py
 
+# Old experiment directories
+frontend_try/
+
 # Logs
 *.log
